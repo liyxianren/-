@@ -1,0 +1,24 @@
+{
+  "name": "小情侣记账 - 温馨理财",
+  "short_name": "情侣记账",
+  "description": "专为情侣设计的记账应用，温馨可爱的界面，让理财变得更有爱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF8F8",
+  "theme_color": "#FFB6C1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFB6C1'/><text x='50' y='65' text-anchor='middle' font-size='40'>💕</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFB6C1'/><text x='50' y='65' text-anchor='middle' font-size='40'>💕</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["finance", "lifestyle", "utilities"],
+  "lang": "zh-CN"
+}

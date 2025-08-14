@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    
+    <title>小情侣记账 - 温馨理财，甜蜜生活</title>
+    <meta name="description" content="专为情侣设计的记账应用，温馨可爱的界面，让理财变得更有爱">
+    <meta name="keywords" content="情侣记账,记账软件,理财,温馨,粉色">
+    
+    <!-- PWA相关 -->
+    <meta name="theme-color" content="#FFB6C1">
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- 使用emoji作为favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+    
+    <!-- CSS样式 -->
+    <link rel="stylesheet" href="./css/all.css">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    
+    <style>
+        /* 页面加载动画 - 现代化设计 */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--gradient-background);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+            backdrop-filter: blur(20px);
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-logo {
+            width: 96px;
+            height: 96px;
+            background: var(--gradient-card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-3xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            animation: heartbeat 1.5s infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载屏幕 -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">💕</div>
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <p class="text-white text-lg font-medium mt-4">小情侣记账</p>
+    </div>
+
+    <!-- 主应用容器 -->
+    <div class="app-container" id="app">
+        <!-- 顶部导航栏 - 现代情侣主题 -->
+        <header class="top-nav">
+            <div class="flex items-center">
+                <div class="couple-avatar-container">
+                    <div class="couple-avatar left-avatar">
+                        <span>👩🏻</span>
+                    </div>
+                    <div class="couple-heart">💕</div>
+                    <div class="couple-avatar right-avatar">
+                        <span>👨🏻</span>
+                    </div>
+                </div>
+                <div class="ml-4">
+                    <h1 class="text-lg font-semibold text-primary mb-0 animate-float">小情侣记账</h1>
+                    <p class="text-xs text-muted">今天也要好好理财哦~ ✨</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- 统计概览 -->
+                <div class="text-right">
+                    <p class="text-xs text-muted">本月支出</p>
+                    <p class="text-sm font-semibold text-error">¥2,458</p>
+                </div>
+                
+                <!-- 设置按钮 -->
+                <button class="settings-btn">
+                    <span>⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <div class="container">
+                <!-- 统计卡片区域 -->
+                <section class="stats-grid mb-6">
+                    <div class="stats-card hover-lift">
+                        <div class="stats-value text-success">¥3,248</div>
+                        <div class="stats-label">本月收入</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card hover-lift">
+                        <div class="stats-value text-error">¥2,458</div>
+                        <div class="stats-label">本月支出</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 快速操作按钮 - 现代可爱设计 -->
+                <section class="quick-actions mb-6">
+                    <button class="quick-action-btn income-btn click-feedback heart-click" data-type="income">
+                        <div class="quick-action-icon">💰</div>
+                        <div class="quick-action-text">添加收入</div>
+                        <div class="quick-action-subtitle">记录美好收获</div>
+                    </button>
+                    
+                    <button class="quick-action-btn expense-btn click-feedback" data-type="expense">
+                        <div class="quick-action-icon">💸</div>
+                        <div class="quick-action-text">记录支出</div>
+                        <div class="quick-action-subtitle">理性消费记录</div>
+                    </button>
+                </section>
+
+                <!-- 最近记录 -->
+                <section class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold text-primary">最近记录</h2>
+                        <button class="btn btn-ghost btn-sm">查看全部</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- 记账卡片示例 -->
+                        <div class="expense-card hover-lift click-feedback">
+                            <div class="expense-card-icon food">🍜</div>
+                            <div class="expense-card-content">
+                                <div class="expense-card-title">午餐 - 小南国</div>
+                                <div class="expense-card-subtitle">今天 12:30 · 餐饮美食</div>
+                            </div>
+                            <div class="expense-card-amount expense">-¥128</div>
+                        </div>
+                        
+                        <div class="expense-card hover-lift click-feedback">
+                            <div class="expense-card-icon shopping">🛍️</div>
+                            <div class="expense-card-content">
+                                <div class="expense-card-title">给小宝贝买的礼物</div>
+                                <div class="expense-card-subtitle">昨天 15:20 · 购物消费</div>
+                            </div>
+                            <div class="expense-card-amount expense">-¥299</div>
+                        </div>
+                        
+                        <div class="expense-card hover-lift click-feedback">
+                            <div class="expense-card-icon transport">🚌</div>
+                            <div class="expense-card-content">
+                                <div class="expense-card-title">地铁卡充值</div>
+                                <div class="expense-card-subtitle">昨天 08:45 · 交通出行</div>
+                            </div>
+                            <div class="expense-card-amount expense">-¥50</div>
+                        </div>
+                        
+                        <div class="expense-card hover-lift click-feedback">
+                            <div class="expense-card-icon other">💝</div>
+                            <div class="expense-card-content">
+                                <div class="expense-card-title">兼职收入</div>
+                                <div class="expense-card-subtitle">前天 18:00 · 其他收入</div>
+                            </div>
+                            <div class="expense-card-amount income">+¥500</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 浮动操作按钮 -->
+        <div class="fab-container">
+            <button class="btn-fab click-feedback" id="addExpenseFab" title="添加记录">
+                <span class="text-2xl">➕</span>
+            </button>
+        </div>
+
+        <!-- 底部导航栏 - 现代设计 -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-page="home">
+                <div class="nav-item-icon">🏠</div>
+                <div class="nav-item-text">首页</div>
+                <div class="nav-item-indicator"></div>
+            </a>
+            
+            <a href="#" class="nav-item" data-page="record">
+                <div class="nav-item-icon">✏️</div>
+                <div class="nav-item-text">记账</div>
+                <div class="nav-item-indicator"></div>
+            </a>
+            
+            <a href="#" class="nav-item" data-page="stats">
+                <div class="nav-item-icon">📊</div>
+                <div class="nav-item-text">统计</div>
+                <div class="nav-item-indicator"></div>
+            </a>
+            
+            <a href="#" class="nav-item" data-page="couple">
+                <div class="nav-item-icon">💕</div>
+                <div class="nav-item-text">我们</div>
+                <div class="nav-item-indicator"></div>
+            </a>
+        </nav>
+    </div>
+
+    <!-- 添加记录模态框 -->
+    <div class="modal-overlay hidden" id="addExpenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">添加记录</h3>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <form class="form-layout" id="expenseForm">
+                    <div class="form-group">
+                        <label class="form-label required">金额</label>
+                        <input type="number" class="form-input" placeholder="请输入金额" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">类型</label>
+                        <select class="form-input form-select" required>
+                            <option value="">请选择类型</option>
+                            <option value="food">餐饮美食</option>
+                            <option value="transport">交通出行</option>
+                            <option value="entertainment">娱乐休闲</option>
+                            <option value="shopping">购物消费</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">备注</label>
+                        <textarea class="form-input form-textarea" placeholder="记录一下这笔花费..."></textarea>
+                        <div class="form-help">说说这笔钱花在哪里了~</div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                <button type="submit" class="btn btn-primary" form="expenseForm">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 页面加载完成后隐藏加载屏幕
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.remove();
+                }, 500);
+            }, 1000);
+        });
+
+        // 设置视窗高度变量
+        function setVH() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        setVH();
+        window.addEventListener('resize', setVH);
+        window.addEventListener('orientationchange', setVH);
+
+        // 模态框控制
+        const addExpenseFab = document.getElementById('addExpenseFab');
+        const addExpenseModal = document.getElementById('addExpenseModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        function openModal() {
+            addExpenseModal.classList.remove('hidden');
+            addExpenseModal.classList.add('modal-enter');
+            setTimeout(() => {
+                addExpenseModal.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        function closeModalFunc() {
+            addExpenseModal.classList.remove('modal-enter-active');
+            addExpenseModal.classList.add('modal-exit-active');
+            setTimeout(() => {
+                addExpenseModal.classList.add('hidden');
+                addExpenseModal.classList.remove('modal-enter', 'modal-exit-active');
+            }, 300);
+        }
+
+        addExpenseFab.addEventListener('click', openModal);
+        closeModal.addEventListener('click', closeModalFunc);
+        cancelBtn.addEventListener('click', closeModalFunc);
+        
+        // 点击遮罩关闭模态框
+        addExpenseModal.addEventListener('click', function(e) {
+            if (e.target === addExpenseModal) {
+                closeModalFunc();
+            }
+        });
+
+        // 底部导航激活状态 - 增加可爱动画
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除其他活跃状态
+                document.querySelector('.nav-item.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // 添加点击动画
+                const icon = this.querySelector('.nav-item-icon');
+                icon.style.animation = 'none';
+                setTimeout(() => {
+                    icon.style.animation = 'bounce 0.6s ease-out';
+                }, 10);
+                
+                // 添加可爱的反馈
+                showToast('切换到' + this.querySelector('.nav-item-text').textContent + ' ✨', 'success');
+            });
+        });
+
+        // 快速操作按钮点击效果
+        document.querySelectorAll('.quick-action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.dataset.type;
+                const icon = this.querySelector('.quick-action-icon');
+                
+                // 添加心跳动画
+                icon.style.animation = 'heartbeat 0.6s ease-out';
+                
+                // 根据类型显示不同消息
+                if (type === 'income') {
+                    showToast('准备记录收入 💰', 'success');
+                } else {
+                    showToast('准备记录支出 💸', 'info');
+                }
+                
+                // 打开记账模态框
+                setTimeout(() => {
+                    openModal();
+                }, 300);
+            });
+        });
+
+        // 添加触摸反馈效果
+        document.querySelectorAll('.click-feedback').forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            element.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // 表单提交
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 这里可以添加保存逻辑
+            console.log('保存记录...');
+            
+            // 显示成功提示
+            showToast('记录保存成功！', 'success');
+            
+            // 关闭模态框
+            closeModalFunc();
+            
+            // 重置表单
+            this.reset();
+        });
+
+        // Toast提示函数 - 增强版
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type} animate-fadeInDown`;
+            
+            // 添加图标
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || '✨'}</span>
+                <span class="toast-message">${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // 添加进入动画
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+                toast.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.add('animate-fadeOut');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 2500);
+        }
+
+        // 添加情侣头像点击效果
+        document.querySelectorAll('.couple-avatar').forEach(avatar => {
+            avatar.addEventListener('click', function() {
+                this.style.animation = 'heartbeat 0.8s ease-out';
+                
+                const messages = [
+                    '爱你哦~ 💕',
+                    '今天也要好好记账呢 ✨',
+                    '一起努力存钱钱 💰',
+                    '你最棒了! 🌟'
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                showToast(randomMessage, 'success');
+            });
+        });
+
+        // PWA安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 可以显示安装提示
+            console.log('PWA安装提示已准备好');
+        });
+    </script>
+</body>
+</html>
