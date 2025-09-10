@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <title>小情侣记账 - 身份验证</title>
+    <meta name="description" content="请输入您的身份标识以访问记账系统">
+    
+    <!-- 使用emoji作为favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+    
+    <!-- CSS样式 -->
+    <link rel="stylesheet" href="./css/all.css">
+    
+    <style>
+        /* 登录页面专用样式 */
+        .login-container {
+            min-height: 100vh;
+            background: var(--gradient-background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+        }
+        
+        .login-card {
+            background: var(--gradient-card-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-3xl);
+            padding: 3rem 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-xl);
+            animation: loginCardSlideIn 0.6s ease-out;
+        }
+        
+        @keyframes loginCardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-card-glass);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-3xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            animation: heartbeat 2s infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.05); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.05); }
+            70% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-subtitle {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .identity-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .identity-option {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .identity-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .identity-card {
+            background: var(--color-bg-blur);
+            border: 2px solid rgba(255, 143, 163, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all var(--transition-normal) var(--ease-out);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .identity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .identity-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+        
+        .identity-option input[type="radio"]:checked + .identity-card {
+            background: var(--gradient-primary);
+            border-color: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .identity-option input[type="radio"]:checked + .identity-card::before {
+            opacity: 1;
+        }
+        
+        .identity-avatar {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .identity-name {
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-base);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .identity-code {
+            font-size: var(--font-size-xs);
+            opacity: 0.8;
+            margin-top: 0.25rem;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .login-button {
+            background: var(--gradient-button);
+            color: var(--color-text-white);
+            border: none;
+            border-radius: var(--radius-xl);
+            padding: 1rem 2rem;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--transition-normal) var(--ease-out);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-button);
+        }
+        
+        .login-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-button-hover);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* 密码输入框样式 */
+        .password-section {
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-label.required::after {
+            content: ' *';
+            color: var(--color-error);
+        }
+        
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            z-index: 2;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 2.5rem;
+            border: 2px solid rgba(255, 143, 163, 0.2);
+            border-radius: var(--radius-xl);
+            background: var(--color-bg-blur);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-normal) var(--ease-out);
+            backdrop-filter: blur(10px);
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(255, 143, 163, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .password-input::placeholder {
+            color: var(--color-text-muted);
+        }
+        
+        .error-message {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            color: var(--color-error);
+            text-align: center;
+            font-size: var(--font-size-sm);
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .love-quote {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 143, 163, 0.1);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 143, 163, 0.2);
+        }
+        
+        .love-quote-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-style: italic;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            
+            .identity-selector {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            
+            .identity-card {
+                padding: 1.25rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">💕</div>
+                <h1 class="login-title">小情侣记账</h1>
+                <p class="login-subtitle">请选择您的身份以继续</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="identity-selector">
+                    <label class="identity-option">
+                        <input type="radio" name="identity" value="ly" required>
+                        <div class="identity-card">
+                            <div class="identity-avatar">👨‍💻</div>
+                            <div class="identity-name">宇宇</div>
+                            <div class="identity-code">ly</div>
+                        </div>
+                    </label>
+                    
+                    <label class="identity-option">
+                        <input type="radio" name="identity" value="zx" required>
+                        <div class="identity-card">
+                            <div class="identity-avatar">👩‍🎨</div>
+                            <div class="identity-name">欣欣</div>
+                            <div class="identity-code">zx</div>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- 密码输入框 -->
+                <div class="password-section" style="display: none;">
+                    <label class="form-label required">🔐 请输入密码</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">🔑</span>
+                        <input type="password" class="form-input password-input" name="password" placeholder="请输入密码" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    ✨ 进入记账系统
+                </button>
+                
+                <div class="error-message" id="errorMessage">
+                    ❌ 请选择您的身份
+                </div>
+            </form>
+            
+            <div class="love-quote">
+                <p class="love-quote-text">
+                    "一起记账，一起规划未来，让爱情在理财中绽放 💖"
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 检查是否已经登录
+        if (localStorage.getItem('user_identity')) {
+            window.location.href = 'index.html';
+        }
+        
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const passwordSection = document.querySelector('.password-section');
+        
+        // 用户凭据
+        const userCredentials = {
+            'ly': 'ly',  // 宇宇的密码
+            'zx': 'zx'   // 欣欣的密码
+        };
+        
+        // 用户信息
+        const userInfo = {
+            'ly': { name: '宇宇', avatar: '👨‍💻' },
+            'zx': { name: '欣欣', avatar: '👩‍🎨' }
+        };
+        
+        // 监听身份选择变化
+        document.querySelectorAll('input[name="identity"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    // 显示密码输入框
+                    passwordSection.style.display = 'block';
+                    // 聚焦到密码输入框
+                    setTimeout(() => {
+                        passwordSection.querySelector('.password-input').focus();
+                    }, 100);
+                }
+            });
+        });
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const identity = formData.get('identity');
+            const password = formData.get('password');
+            
+            if (!identity) {
+                showError('请选择您的身份');
+                return;
+            }
+            
+            if (!password) {
+                showError('请输入密码');
+                return;
+            }
+            
+            // 显示加载状态
+            const submitButton = this.querySelector('.login-button');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = '🔄 验证中...';
+            submitButton.disabled = true;
+            
+            // 验证密码
+            setTimeout(() => {
+                if (userCredentials[identity] && userCredentials[identity] === password) {
+                    // 验证成功
+                    const user = userInfo[identity];
+                    
+                    // 保存用户信息到本地存储
+                    localStorage.setItem('user_identity', identity);
+                    localStorage.setItem('user_name', user.name);
+                    localStorage.setItem('user_avatar', user.avatar);
+                    
+                    // 显示成功消息
+                    submitButton.textContent = '✅ 登录成功';
+                    
+                    // 延迟跳转
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    // 验证失败
+                    showError('密码错误，请重试');
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                    
+                    // 清空密码输入框
+                    this.querySelector('.password-input').value = '';
+                    this.querySelector('.password-input').focus();
+                }
+            }, 800); // 模拟验证延迟
+        });
+        
+        function showError(message) {
+            errorMessage.textContent = `❌ ${message}`;
+            errorMessage.style.display = 'block';
+            
+            // 3秒后自动隐藏错误消息
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 添加键盘支持
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1') {
+                document.querySelector('input[value="ly"]').checked = true;
+            } else if (e.key === '2') {
+                document.querySelector('input[value="zx"]').checked = true;
+            } else if (e.key === 'Enter') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+        });
+        
+        // 添加身份选择动画
+        document.querySelectorAll('.identity-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // 添加选择动画效果
+                const card = this.querySelector('.identity-card');
+                card.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

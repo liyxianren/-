@@ -7,12 +7,12 @@
   width: 100%;
   max-width: var(--container-sm);
   margin: 0 auto;
-  padding-left: var(--spacing-md);
-  padding-right: var(--spacing-md);
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
   
   /* 安全区域适配 */
-  padding-left: max(var(--spacing-md), var(--safe-area-inset-left));
-  padding-right: max(var(--spacing-md), var(--safe-area-inset-right));
+  padding-left: max(var(--spacing-sm), var(--safe-area-inset-left));
+  padding-right: max(var(--spacing-sm), var(--safe-area-inset-right));
 }
 
 @media (min-width: 768px) {
@@ -196,29 +196,24 @@
   z-index: 0;
 }
 
-/* 顶部导航栏 - 温馨粉色透明设计 */
 .top-nav {
-  position: fixed;
+  position: fixed !important;
   top: 0;
   left: 0;
   right: 0;
-  z-index: var(--z-fixed);
-  background: rgba(255, 248, 250, 0.85);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border-bottom: 1px solid rgba(255, 182, 193, 0.15);
-  padding: var(--spacing-lg) var(--spacing-lg);
-  padding-top: max(var(--spacing-lg), var(--safe-area-inset-top));
-  min-height: 100px; /* 增加导航栏高度 */
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #F5F5F5;
+  padding: 12px 16px !important;
+  height: 72px !important;
   
   display: flex;
   align-items: center;
   justify-content: space-between;
   
-  box-shadow: 
-    0 4px 24px rgba(255, 143, 163, 0.12),
-    0 2px 12px rgba(31, 38, 135, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(255, 182, 193, 0.1);
 }
 
 /* 情侣头像容器 */
@@ -287,40 +282,33 @@
   background: var(--color-bg-card-hover);
 }
 
-/* 主内容区域 */
 .main-content {
   flex: 1;
-  padding-top: calc(150px + var(--safe-area-inset-top)); /* 为导航栏留更多空间 */
-  padding-bottom: calc(90px + var(--safe-area-inset-bottom)); /* 为底部导航留空间 */
+  padding-top: 76px !important; /* 为顶部导航留空间 */
+  padding-bottom: 56px !important; /* 为底部导航留空间 */
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  position: relative;
-  z-index: 1;
 }
 
-/* 底部导航栏 - 温馨粉色透明设计 */
 .bottom-nav {
-  position: fixed;
+  position: fixed !important;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: var(--z-fixed);
-  background: rgba(255, 248, 250, 0.9);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border-top: 1px solid rgba(255, 182, 193, 0.15);
-  padding: var(--spacing-lg) var(--spacing-md);
-  padding-bottom: max(var(--spacing-lg), var(--safe-area-inset-bottom));
-  min-height: 90px;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid #F5F5F5;
+  padding: 4px 16px !important;
+  padding-bottom: 4px !important;
+  height: 52px !important;
   
   display: flex;
   align-items: center;
   justify-content: space-around;
   
-  box-shadow: 
-    0 -4px 24px rgba(255, 143, 163, 0.15),
-    0 -2px 12px rgba(31, 38, 135, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 -2px 8px rgba(255, 182, 193, 0.1);
 }
 
 .bottom-nav::before {
@@ -374,11 +362,10 @@
 
 /* 浮动操作按钮定位 */
 .fab-container {
-  position: fixed;
-  bottom: calc(80px + var(--spacing-lg) + var(--safe-area-inset-bottom));
-  right: var(--spacing-lg);
-  right: max(var(--spacing-lg), var(--safe-area-inset-right));
-  z-index: var(--z-fixed);
+  position: fixed !important;
+  bottom: 68px !important;
+  right: 16px !important;
+  z-index: 1030;
 }
 
 /* ========== 响应式隐藏/显示 ========== */
@@ -428,3 +415,76 @@
 .align-top { vertical-align: top; }
 .align-middle { vertical-align: middle; }
 .align-bottom { vertical-align: bottom; }
+
+/* ========== 手机端专用优化 ========== */
+
+/* 小屏幕设备专用优化 (iPhone SE 及以下) */
+@media (max-width: 375px) and (max-height: 667px) {
+  .top-nav {
+    padding: calc(var(--spacing-xs) + 2px) var(--spacing-sm);
+    padding-top: max(calc(var(--spacing-xs) + 2px), var(--safe-area-inset-top));
+  }
+  
+  .bottom-nav {
+    padding: calc(var(--spacing-xs) + 2px) var(--spacing-sm);
+    padding-bottom: max(calc(var(--spacing-xs) + 2px), var(--safe-area-inset-bottom));
+  }
+  
+  .main-content {
+    padding-top: calc(50px + var(--safe-area-inset-top));
+    padding-bottom: calc(60px + var(--safe-area-inset-bottom));
+  }
+  
+  .fab-container {
+    bottom: calc(60px + var(--spacing-sm) + var(--safe-area-inset-bottom));
+    right: var(--spacing-sm);
+  }
+  
+  .container {
+    padding-left: var(--spacing-xs);
+    padding-right: var(--spacing-xs);
+    padding-left: max(var(--spacing-xs), var(--safe-area-inset-left));
+    padding-right: max(var(--spacing-xs), var(--safe-area-inset-right));
+  }
+}
+
+/* 极小屏幕设备优化 */
+@media (max-width: 320px) {
+  .top-nav h1 {
+    font-size: var(--font-size-base);
+  }
+  
+  .top-nav p {
+    display: none; /* 隐藏副标题以节省空间 */
+  }
+  
+  .stats-card {
+    padding: var(--spacing-sm);
+  }
+  
+  .stats-grid {
+    gap: var(--spacing-sm);
+  }
+}
+
+/* 横屏模式优化 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .top-nav {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    padding-top: max(var(--spacing-xs), var(--safe-area-inset-top));
+  }
+  
+  .bottom-nav {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    padding-bottom: max(var(--spacing-xs), var(--safe-area-inset-bottom));
+  }
+  
+  .main-content {
+    padding-top: calc(45px + var(--safe-area-inset-top));
+    padding-bottom: calc(55px + var(--safe-area-inset-bottom));
+  }
+  
+  .fab-container {
+    bottom: calc(55px + var(--spacing-xs) + var(--safe-area-inset-bottom));
+  }
+}

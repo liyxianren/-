@@ -134,9 +134,9 @@
 
 /* 浮动操作按钮 - 现代毛玻璃设计 */
 .btn-fab {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-2xl);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-xl);
   background: var(--gradient-button);
   color: var(--color-text-white);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -437,24 +437,23 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-xs);
-  padding: var(--spacing-md) var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-xs);
   color: var(--color-text-muted);
   text-decoration: none;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   position: relative;
   
   transition: all var(--transition-normal) var(--ease-out);
   
   /* 触摸友好 */
-  min-width: 60px;
-  min-height: 60px;
+  min-width: 48px;
+  min-height: 48px;
   justify-content: center;
 }
 
 .nav-item:hover {
   color: var(--color-primary);
   background: var(--color-bg-overlay);
-  transform: translateY(-3px);
 }
 
 .nav-item.active {
@@ -462,27 +461,25 @@
   background: var(--gradient-card-glass);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 143, 163, 0.2);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-item-icon {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   transition: transform var(--transition-fast) var(--ease-out);
 }
 
 .nav-item.active .nav-item-icon {
-  transform: scale(1.1);
-  animation: bounce 0.6s ease-out;
+  /* 删除放大效果 */
 }
 
 .nav-item-text {
-  font-size: var(--font-size-xs);
+  font-size: 10px;
   font-weight: var(--font-weight-medium);
 }
 
@@ -800,4 +797,396 @@
 .toast.info {
   border-color: rgba(100, 181, 246, 0.3);
   background: linear-gradient(145deg, rgba(100, 181, 246, 0.1) 0%, var(--gradient-card-glass));
+}
+
+/* ========== 新增组件样式 ========== */
+
+/* 情侣理财小贴士卡片 */
+.love-tip-card {
+  background: linear-gradient(135deg, #FFE4E1 0%, #FFF0F5 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  border: 2px solid rgba(255, 182, 193, 0.3);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.love-tip-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+  animation: float 3s ease-in-out infinite;
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.tip-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.tip-emoji {
+  font-size: 1.2rem;
+  animation: heartbeat 2s infinite;
+}
+
+.tip-content {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  position: relative;
+  z-index: 1;
+}
+
+/* 图表卡片 */
+.chart-card {
+  background: var(--gradient-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+}
+
+.chart-container {
+  margin-bottom: var(--spacing-md);
+}
+
+.line-chart {
+  width: 100%;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+}
+
+.chart-label {
+  font-size: 10px;
+  fill: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 增强统计卡片 */
+.stats-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.stats-emoji {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stats-info {
+  flex: 1;
+}
+
+/* 今日小目标卡片 */
+.daily-goal-card {
+  background: linear-gradient(135deg, #F0FFF0 0%, #F8FFF8 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  border: 2px solid rgba(152, 216, 200, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.goal-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.goal-emoji {
+  font-size: 1.2rem;
+  animation: bounce 2s infinite;
+}
+
+.goal-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success);
+}
+
+.goal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+}
+
+.goal-check {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.goal-check.pending {
+  animation: pulse 2s infinite;
+}
+
+.goal-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+/* 存款余额卡片 */
+.savings-balance-card {
+  background: linear-gradient(135deg, #E8F5E8 0%, #F0FFF0 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  border: 2px solid rgba(76, 175, 80, 0.3);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.savings-balance-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, transparent 70%);
+  animation: float 4s ease-in-out infinite;
+}
+
+.savings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.savings-emoji {
+  font-size: 1.2rem;
+  margin-right: var(--spacing-xs);
+}
+
+.savings-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-success);
+  flex: 1;
+}
+
+.savings-trend {
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+  background: rgba(76, 175, 80, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+}
+
+.savings-content {
+  position: relative;
+  z-index: 1;
+}
+
+.savings-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.savings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  background: rgba(255, 255, 255, 0.6);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.savings-type {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.savings-value {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-base);
+}
+
+.savings-goal {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.goal-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.goal-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-xs);
+}
+
+.goal-status {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--spacing-xs);
+}
+
+/* 月度存款图表 */
+.monthly-savings-chart {
+  background: linear-gradient(135deg, #E8F5E8 0%, #F0FFF0 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  border: 2px solid rgba(76, 175, 80, 0.3);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.monthly-savings-chart::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.08) 0%, transparent 70%);
+  animation: float 5s ease-in-out infinite;
+}
+
+.savings-line-chart {
+  width: 100%;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.savings-chart-label {
+  font-size: 10px;
+  fill: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.savings-chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-md) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.savings-chart-summary {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  text-align: center;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.summary-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.summary-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+}
+
+/* 存款图表数据点交互效果 */
+.savings-point {
+  transition: all var(--transition-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.savings-point:hover {
+  transform: scale(1.4) !important;
+  filter: drop-shadow(0 2px 6px rgba(76, 175, 80, 0.4)) !important;
+}
+
+.savings-point:active {
+  transform: scale(1.2) !important;
 }
